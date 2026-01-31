@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Password entry -->
+<div id="joinBox" class="joinBox">
+  <div class="joinInner">
+    <h2>Enter Private Code</h2>
+    <input id="roomInput" placeholder="Password">
+    <button onclick="joinRoom()">Enter</button>
+  </div>
+</div>
+
+<!-- Top YouTube-style header -->
+<header class="topbar">
+  <div class="logo">▶ YouTube</div>
+  <div class="fakeSearch"><input placeholder="Search"><button>🔍</button></div>
+  <div class="actions">
+    <button onclick="switchView()">Switch View</button>
+    <button onclick="startVoiceCall()">📞 Voice</button>
+    <button onclick="startVideoCall()">🎥 Video</button>
+    <span id="status">offline</span>
+  </div>
+</header>
+
+<!-- Fake video info -->
+<div class="fakeVideoInfo">
+  <h3>Learning JavaScript Fast!</h3>
+  <p>CodeMaster Channel • 1M views</p>
+</div>
+
+<!-- Fake video thumbnails -->
+<div class="videoGrid" id="videoGrid"></div>
+
+<!-- Chat panel -->
+<div id="chatView" class="chatPanel">
+  <div id="chat" class="chat"></div>
+  <div id="typing" class="typing"></div>
+
+  <div class="inputArea">
+    <input id="msgInput" placeholder="Type a message 😊">
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="showEmojiPicker()">😀</button>
+  </div>
+</div>
+
+<!-- Full screen call -->
+<div id="callScreen" class="callScreen">
+  <video id="remoteVideo" autoplay playsinline></video>
+  <video id="localVideo" autoplay muted playsinline class="small"></video>
+  <button class="endBtn" onclick="endCall()">End</button>
+</div>
+<!-- Status area -->
+<div id="statusArea">
+    <span id="statusDot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:red;margin-right:6px;"></span>
+    <span id="status">offline</span>
+</div>
+
+
+<!-- Emoji picker -->
+<div id="emojiPicker" class="emojiPicker"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
